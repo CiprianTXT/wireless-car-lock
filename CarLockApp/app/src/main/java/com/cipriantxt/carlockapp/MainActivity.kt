@@ -1,39 +1,30 @@
 package com.cipriantxt.carlockapp
 
-import android.bluetooth.BluetoothDevice
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
-import androidx.navigation.findNavController
-import androidx.navigation.ui.setupWithNavController
-import com.cipriantxt.carlockapp.databinding.ActivityMainBinding
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import com.cipriantxt.carlockapp.data.datastore.UserSettings
+import com.cipriantxt.carlockapp.ui.navigation.AppNavigation
+import com.cipriantxt.carlockapp.ui.theme.CarLockTheme
 
-class MainActivity: AppCompatActivity(), ActivityPipe {
-    private lateinit var binding: ActivityMainBinding
-    private var btConnection: ConnectionThread? = null
+class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        val app = application as CarLockApplication
 
-        binding = ActivityMainBinding.inflate(layoutInflater)
-        val jobRunningStatus = binding.jobRunningStatus
-        setContentView(binding.root)
+        setContent {
+            val settings by app.repository.settings.collectAsState(initial = UserSettings())
+            val isSystemDark = isSystemInDarkTheme()
 
-        jobRunningStatus.hide()
-        val navView = binding.navView
-        val navController = findNavController(R.id.nav_host_fragment_activity_main)
-        navView.setupWithNavController(navController)
-    }
-
-    override fun connectTo(device: BluetoothDevice) {
-        if (btConnection != null) {
-            btConnection!!.shutdown()
-            btConnection = null
+            CarLockTheme(darkTheme = settings.darkMode ?: isSystemDark) {
+                AppNavigation(app)
+            }
         }
-        btConnection = ConnectionThread(this@MainActivity, device)
-        btConnection!!.start()
-    }
-
-    override fun getBtConnection(): ConnectionThread? {
-        return btConnection
     }
 }
