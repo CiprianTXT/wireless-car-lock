@@ -129,7 +129,7 @@ private fun ConnectionCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .defaultMinSize(minHeight = 180.dp),
+            .defaultMinSize(minHeight = 200.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceVariant
         )
@@ -137,7 +137,7 @@ private fun ConnectionCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .defaultMinSize(minHeight = 180.dp)
+                .defaultMinSize(minHeight = 200.dp)
                 .padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center

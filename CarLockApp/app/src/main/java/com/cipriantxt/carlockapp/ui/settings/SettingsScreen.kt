@@ -32,6 +32,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.runtime.collectAsState
 import com.cipriantxt.carlockapp.R
 import com.cipriantxt.carlockapp.data.ble.ConnectionState
@@ -53,7 +54,9 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
     ) {
         // Threshold
         Card(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .defaultMinSize(minHeight = 200.dp),
             colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.surfaceVariant
             )
