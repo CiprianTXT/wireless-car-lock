@@ -7,6 +7,9 @@ extern void serialLog(const char* format, ...);
 
 #include <NimBLEDevice.h>
 
+// Device name defined in header for consistency across codebase
+#define DEVICE_NAME              "CarLock"
+
 // Custom UUIDs for Car Lock Service
 #define CAR_LOCK_SERVICE_UUID    "e7e5e7a0-7a8e-4e9b-a980-20e5e5a3b2c0"
 #define COMMAND_CHAR_UUID        "e7e5e7a1-7a8e-4e9b-a980-20e5e5a3b2c0"
@@ -60,6 +63,7 @@ class ServerCallbacks : public NimBLEServerCallbacks {
             trustedDeviceConnected = true;
             showPairingResult(true);
             serialLog("[BLE] Authentication successful (bonded)\n");
+            notifyLockStatus(isLocked());
         } else {
             trustedDeviceConnected = false;
             showPairingResult(false);
@@ -124,7 +128,7 @@ static void handleCommand(const String& command) {
 
 // Public API setup
 void bleSetup() {
-    NimBLEDevice::init("CarLock");
+    NimBLEDevice::init(DEVICE_NAME);
     NimBLEDevice::setSecurityAuth(true, true, true);
     NimBLEDevice::setSecurityIOCap(BLE_HS_IO_DISPLAY_ONLY);
 
@@ -180,6 +184,7 @@ void bleSetup() {
 
     // Advertising setup
     NimBLEAdvertising* pAdvertising = NimBLEDevice::getAdvertising();
+    pAdvertising->setName(DEVICE_NAME);
     pAdvertising->addServiceUUID(CAR_LOCK_SERVICE_UUID);
     pAdvertising->addServiceUUID(ENV_SENSING_SERVICE_UUID);
     pAdvertising->enableScanResponse(true);
@@ -204,8 +209,8 @@ void updateTemperature(float temp) {
     if (pTemperatureChar == nullptr) return;
     int16_t raw = (int16_t)(temp * 100);
     pTemperatureChar->setValue(raw);
+    pTemperatureChar->notify();
     if (temp > overheatThreshold) {
-        pTemperatureChar->notify();
         serialLog("[BLE] OVERHEAT! %.1f C > %.1f C threshold\n", temp, overheatThreshold);
     }
 }
