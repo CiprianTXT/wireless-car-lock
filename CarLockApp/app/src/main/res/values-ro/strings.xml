@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Car Lock App</string>
+    <string name="title_home">Acasă</string>
+    <string name="title_display">Ecran</string>
+    <string name="title_settings">Setări</string>
+
+    <!-- Home -->
+    <string name="bt_connect_title">Conectare</string>
+    <string name="bt_no_remote_connection">Neconectat la autovehicul</string>
+    <string name="bt_connecting_title">Se conectează…</string>
+    <string name="bt_disconnect_btn">Deconectare</string>
+    <string name="sensor_temperature">Temperatură</string>
+    <string name="sensor_humidity">Umiditate</string>
+    <string name="unknown_lock_state_title">Necunoscută</string>
+    <string name="unknown_lock_state_desc">Conectați-vă la autovehicul pentru a prelua starea închiderii centralizate</string>
+    <string name="locked_title">Blocat</string>
+    <string name="locked_desc">Atingeți pentru a debloca ușile autovehiculului</string>
+    <string name="unlocked_title">Deblocat</string>
+    <string name="unlocked_desc">Atingeți pentru a bloca ușile autovehiculului</string>
+
+    <!-- Permissions -->
+    <string name="bt_rationale_title">Permisiuni Bluetooth</string>
+    <string name="bt_rationale_desc">Permisiunile Bluetooth sunt necesare pentru conectarea telefonului dvs. la autovehicul</string>
+    <string name="bt_rationale_ack">OK</string>
+    <string name="bt_rationale_cancel">Anulează</string>
+    <string name="bt_permission_denied_title">Funcție indisponibilă</string>
+    <string name="bt_permission_denied_desc">Funcțiile Bluetooth sunt indisponibile deoarece această aplicație necesită permisiuni care nu au fost acordate</string>
+    <string name="bt_permission_denied_ack">OK</string>
+    <string name="bt_permission_denied_settings">Deschide Setările</string>
+
+    <!-- Display -->
+    <string name="contact_title">Date de contact</string>
+    <string name="contact_desc">Numele și numărul de telefon care vor fi afișate pe ecran</string>
+    <string name="contact_name">Nume</string>
+    <string name="contact_phone_number">Număr de telefon</string>
+    <string name="contact_show">Afișează datele pe ecran</string>
+    <string name="contact_save_btn">Salvează</string>
+
+    <!-- Settings -->
+    <string name="settings_threshold_title">Prag de supraîncălzire</string>
+    <string name="settings_threshold_desc">Alertează atunci când temperatura depășește această valoare</string>
+    <string name="settings_appearance_title">Aspect</string>
+    <string name="settings_dark_mode">Mod întunecat</string>
+    <string name="settings_language">Limbă</string>
+    <string name="settings_device_title">Autovehicul</string>
+    <string name="settings_unpair_btn">Șterge asocierea</string>
+    <string name="settings_unpair_dialog_title">Ștergeți asocierea autovehiculului?</string>
+    <string name="settings_unpair_dialog_desc">Va trebui să vă asociați din nou la următoarea conectare.</string>
+    <string name="settings_unpair_dialog_confirm">Șterge</string>
+    <string name="settings_unpair_dialog_cancel">Anulează</string>
+
+    <!-- Notifications -->
+    <string name="overheat_notification_title">Alertă de supraîncălzire</string>
+    <string name="overheat_notification_desc">Temperatura este de %.1f\u00B0C (prag: %.1f\u00B0C)</string>
+</resources>
