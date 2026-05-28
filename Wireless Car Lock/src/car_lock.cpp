@@ -7,7 +7,7 @@ static unsigned long prevTimeLockLED = 0;
 
 void carLockSetup() {
     pinMode(CAR_LOCK_PIN, OUTPUT);
-    digitalWrite(CAR_LOCK_PIN, HIGH);
+    digitalWrite(CAR_LOCK_PIN, LOW);
 
     pinMode(BUZZER_PIN, OUTPUT);
     pinMode(LOCK_LED_PIN, OUTPUT);
@@ -21,9 +21,9 @@ void toggleLock() {
     tone(BUZZER_PIN, 500, 500);
 
     // Pulse relay
-    digitalWrite(CAR_LOCK_PIN, LOW);
-    delay(150);
     digitalWrite(CAR_LOCK_PIN, HIGH);
+    delay(150);
+    digitalWrite(CAR_LOCK_PIN, LOW);
 
     // Notify connected BLE client
     notifyLockStatus(locked);
