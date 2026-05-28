@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Car Lock App</string>
     <string name="title_home">Home</string>
@@ -6,21 +7,21 @@
 
     <!-- Home -->
     <string name="bt_connect_title">Connect</string>
-    <string name="bt_no_remote_connection">Not connected to device</string>
+    <string name="bt_no_remote_connection">Not connected to the vehicle</string>
     <string name="bt_connecting_title">Connecting…</string>
     <string name="bt_disconnect_btn">Disconnect</string>
     <string name="sensor_temperature">Temperature</string>
     <string name="sensor_humidity">Humidity</string>
     <string name="unknown_lock_state_title">Unknown</string>
-    <string name="unknown_lock_state_desc">Connect to the device to get the lock state</string>
+    <string name="unknown_lock_state_desc">Connect to the vehicle to get the lock state</string>
     <string name="locked_title">Locked</string>
-    <string name="locked_desc">Tap to unlock the car doors</string>
+    <string name="locked_desc">Tap to unlock the vehicle doors</string>
     <string name="unlocked_title">Unlocked</string>
-    <string name="unlocked_desc">Tap to lock the car doors</string>
+    <string name="unlocked_desc">Tap to lock the vehicle doors</string>
 
     <!-- Permissions -->
     <string name="bt_rationale_title">Bluetooth permissions</string>
-    <string name="bt_rationale_desc">Bluetooth permissions are needed for connecting your phone to the device</string>
+    <string name="bt_rationale_desc">Bluetooth permissions are needed for connecting your phone to the vehicle</string>
     <string name="bt_rationale_ack">OK</string>
     <string name="bt_rationale_cancel">Cancel</string>
     <string name="bt_permission_denied_title">Feature unavailable</string>
@@ -30,7 +31,7 @@
 
     <!-- Display -->
     <string name="contact_title">Contact information</string>
-    <string name="contact_desc">Name and phone number to display on the LCD</string>
+    <string name="contact_desc">Name and phone number to display on the display</string>
     <string name="contact_name">Name</string>
     <string name="contact_phone_number">Phone number</string>
     <string name="contact_show">Show information on display</string>
@@ -42,11 +43,11 @@
     <string name="settings_appearance_title">Appearance</string>
     <string name="settings_dark_mode">Dark mode</string>
     <string name="settings_language">Language</string>
-    <string name="settings_device_title">Device</string>
-    <string name="settings_unpair_btn">Forget device</string>
-    <string name="settings_unpair_dialog_title">Forget device?</string>
-    <string name="settings_unpair_dialog_desc">This will remove the pairing. You will need to pair again on next connection.</string>
-    <string name="settings_unpair_dialog_confirm">Forget</string>
+    <string name="settings_device_title">Vehicle</string>
+    <string name="settings_unpair_btn">Unpair vehicle</string>
+    <string name="settings_unpair_dialog_title">Unpair vehicle?</string>
+    <string name="settings_unpair_dialog_desc">You will need to pair again on next connection.</string>
+    <string name="settings_unpair_dialog_confirm">Unpair</string>
     <string name="settings_unpair_dialog_cancel">Cancel</string>
 
     <!-- Notifications -->
