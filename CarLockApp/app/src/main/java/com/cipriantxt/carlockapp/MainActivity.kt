@@ -1,7 +1,7 @@
 package com.cipriantxt.carlockapp
 
 import android.os.Bundle
-import androidx.activity.ComponentActivity
+import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -11,7 +11,7 @@ import com.cipriantxt.carlockapp.data.datastore.UserSettings
 import com.cipriantxt.carlockapp.ui.navigation.AppNavigation
 import com.cipriantxt.carlockapp.ui.theme.CarLockTheme
 
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

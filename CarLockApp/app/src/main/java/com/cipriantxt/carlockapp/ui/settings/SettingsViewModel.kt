@@ -1,5 +1,7 @@
 package com.cipriantxt.carlockapp.ui.settings
 
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -35,6 +37,8 @@ class SettingsViewModel(private val repository: CarLockRepository) : ViewModel()
         viewModelScope.launch(Dispatchers.IO) {
             repository.updateLanguage(lang)
         }
+        val localeList = LocaleListCompat.forLanguageTags(lang)
+        AppCompatDelegate.setApplicationLocales(localeList)
     }
 
     fun unpairDevice() {
